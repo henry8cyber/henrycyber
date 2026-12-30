@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Day ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+    #starfield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #ffffff;
+      animation: twinkle var(--duration, 2.5s) infinite ease-in-out alternate;
+    }
+    @keyframes twinkle {
+      0% {
+        opacity: 0.15;
+        transform: scale(0.75);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 28px 22px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .photo-frame {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(45deg, #ff758c, #ff7eb3, #ffd86f);
+      box-shadow: 0 0 20px rgba(255, 126, 179, 0.5);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    h1 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffd86f, #ff7eb3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.message {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #e6e9f0;
+      margin-bottom: 22px;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    button {
+      padding: 13px 18px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:active {
+      transform: scale(0.96);
+    }
+    #musicBtn {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+    }
+    #wishBtn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    #secretWish {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: #ffd86f;
+      min-height: 24px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="starfield"></div>
+  <div class="card">
+    <div class="photo-frame">
+      <img src="benardin.jpg" alt="Special Photo" />
+    </div>
+    <h1>Happy New Day ✨</h1>
+    <p class="message">
+      ❤️❤️I am so happy to be your friend benardin.and this i have created it for you❤️❤️
+today! 🌟
+    </p>
+    <div class="btn-group">
+      <button id="musicBtn" type="button">🎵 Play Music</button>
+      <button id="wishBtn" type="button">💖 Tap for a Surprise</button>
+    </div>
+    <div id="secretWish"></div>
+  </div>
+  <audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg" />
+  </audio>
+  <script>
+    // 1. Generate Twinkling Stars
+    const starfield = document.getElementById('starfield');
+    function createStars(count) {
+      starfield.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1.5;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', (Math.random() * 2.5 + 1.5) + 's');
+        star.style.animationDelay = (Math.random() * 3) + 's';
+        starfield.appendChild(star);
+      }
+    }
+    createStars(100);
+    // 2. Play / Pause Music Button
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+    musicBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        music.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = '⏸️ Pause Music';
+        }).catch(() => {
+          musicBtn.textContent = '⚠️ Check love.mp3 file';
+        });
+      } else {
+        music.pause();
+        isPlaying = false;
+        musicBtn.textContent = '🎵 Play Music';
+      }
+    });
+    // 3. Surprise Message Button
+    const wishBtn = document.getElementById('wishBtn');
+    const secretWish = document.getElementById('secretWish');
+    const wishes = [
+      '✨ Wishing you a day full of love en thanks for being good and wish you day full of laughter!',
+      '🌸 You are amazing—never forget how special you are!',
+      '☀️ Good vibes, bright smiles, and big wins today!',
+      '💫 Sending you a huge virtual hug for a wonderful day!'
+    ];
+    let wishIndex = 0;
+    wishBtn.addEventListener('click', () => {
+      secretWish.textContent = wishes[wishIndex];
+      wishIndex = (wishIndex + 1) % wishes.length;
+    });
+  </script>
+</body>
+</html>
